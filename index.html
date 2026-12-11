@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>[Aditya Motale] | Oracle Fusion SCM & Digital Transformation Portfolio</title>
+  <style>
+    :root {
+      --primary: #0f172a;
+      --accent: #2563eb;
+      --accent-light: #eff6ff;
+      --text: #334155;
+      --muted: #64748b;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 4rem 1.5rem;
+      text-align: center;
+    }
+    header h1 { font-size: 2.4rem; margin-bottom: 0.4rem; letter-spacing: -0.5px; }
+    header .subtitle { font-size: 1.15rem; color: #93c5fd; font-weight: 500; margin-bottom: 1.2rem; }
+    header .summary { max-width: 780px; margin: 0 auto 1.8rem; color: #cbd5e1; font-size: 1rem; }
+    .contact-bar { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+    .contact-bar a {
+      background: rgba(255,255,255,0.1);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 0.5rem 1.1rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      border: 1px solid rgba(255,255,255,0.2);
+      transition: background 0.2s;
+    }
+    .contact-bar a:hover { background: var(--accent); border-color: var(--accent); }
+    .container { max-width: 1050px; margin: 0 auto; padding: 3rem 1.5rem; }
+    section { margin-bottom: 3.5rem; }
+    h2 {
+      font-size: 1.55rem;
+      color: var(--primary);
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 1.5rem; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.6rem;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .tag {
+      display: inline-block;
+      background: var(--accent-light);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+      width: fit-content;
+    }
+    .card h3 { font-size: 1.2rem; color: var(--primary); margin-bottom: 0.6rem; }
+    .card p { font-size: 0.95rem; margin-bottom: 1rem; }
+    .metrics {
+      background: #f1f5f9;
+      padding: 0.75rem 1rem;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 1.1rem;
+    }
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 0.55rem 1rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-align: center;
+    }
+    .btn:hover { background: #1d4ed8; }
+    .pill-group { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .pill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.9rem;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+    .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+    ul.clean-list { list-style: none; }
+    ul.clean-list li {
+      padding: 0.55rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.94rem;
+    }
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>[Your Full Name]</h1>
+  <div class="subtitle">Oracle Fusion SCM Sr. Consultant | Supply Chain Digital Transformation & AI Builder</div>
+  <p class="summary">
+    10+ years of experience delivering end-to-end Oracle Fusion Cloud SCM, Procurement, and Inventory solutions across global enterprises—combining functional ERP expertise with Python, AI Agents, and simulation tools to eliminate supply chain bottlenecks.
+  </p>
+  <div class="contact-bar">
+    <a href="mailto:[adityamotale3@gmail.com]">Email Me</a>
+    <a href="[https://linkedin.com]" target="_blank">LinkedIn</a>
+    <a href="[https://github.com]" target="_blank">GitHub</a>
+    <a href="#personal-projects">View Live Apps</a>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- SECTION 1: PERSONAL & AI PROJECTS -->
+  <section id="personal-projects">
+    <h2>Featured Personal & AI Innovation Projects</h2>
+    <div class="grid">
+      <div class="card">
+        <div>
+          <span class="tag">Personal Project • Python & Streamlit</span>
+          <h3>EMS Engineering Change Order (ECO) Digital Twin Simulator</h3>
+          <p>
+            Built an interactive PLM–ERP–MES decision cockpit for electronics manufacturing to simulate last-minute Bill of Materials (BOM) cutovers. Evaluates on-hand stock, inbound ASNs, open PO cancellation fees, shelf-life/RoHS gates, and MES work-order downtime to recommend Hard vs. Rolling Cutover strategies.
+          </p>
+          <div class="metrics">Impact: Quantifies scrap vs. line-stoppage trade-offs in real time across multi-level BOMs</div>
+        </div>
+        <a class="btn" href="[PASTE YOUR STREAMLIT APP URL HERE]" target="_blank">Launch Live App &rarr;</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="tag">Oracle America Inc. • AI Agent Studio</span>
+          <h3>Automated Inactive Item & Replacement Discovery Agent</h3>
+          <p>
+            Designed and built a custom AI agent using Oracle Fusion AI Agent Studio to monitor inactive catalog items in real time and automatically notify requesters with approved replacement or alternative SKUs.
+          </p>
+          <div class="metrics">Impact: Eliminated manual status follow-ups & accelerated requisition cycle times</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="tag">Oracle America Inc. • VBCS & Excel</span>
+          <h3>VBCS-Excel Bulk ERP Data Automation Suite</h3>
+          <p>
+            Architected Visual Builder Cloud Service (VBCS) integrated Excel workbooks enabling business users to validate and execute high-volume Oracle Fusion SCM master data and transaction updates without manual UI entry.
+          </p>
+          <div class="metrics">Impact: 25% reduction in document turnaround time & 20% increase in user adoption</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: ENTERPRISE WORK PROJECTS -->
+  <section id="enterprise-projects">
+    <h2>Enterprise ERP & Supply Chain Transformation Highlights</h2>
+    <div class="grid">
+      <div class="card">
+        <div>
+          <span class="tag">Oracle America Inc. • Sr. Consultant</span>
+          <h3>Global Oracle Fusion Cloud SCM Implementations</h3>
+          <p>
+            Led CRP, SIT, KUT, and UAT cycles, cross-functional data migrations, and third-party integration root-cause resolutions across Inventory, Costing, Procurement, and Order Management.
+          </p>
+          <div class="metrics">25% faster document turnaround • 20% higher end-user proficiency</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="tag">Capgemini • Functional Consultant</span>
+          <h3>High-Volume Retail SKU Migration & Custom Inventory Solution</h3>
+          <p>
+            Configured Oracle Procurement, Inventory, Costing, PDH, and Order Management modules while building a custom inventory transaction processing extension for high-volume retail operations.
+          </p>
+          <div class="metrics">70% faster inventory transaction processing • 4 Million SKUs migrated</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="tag">Evolutionary Systems • Associate Consultant</span>
+          <h3>RPA-Driven End-to-End ERP Testing Automation</h3>
+          <p>
+            Partnered with RPA developers to automate end-to-end Oracle SCM regression and SIT/UAT testing cycles while leading custom reporting requirement gathering.
+          </p>
+          <div class="metrics">50% improvement in end-to-end testing efficiency</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="tag">Flex & KraftPowercon • Sourcing & Procurement</span>
+          <h3>MRP Signal Optimization, Spot Buy PPV & EOL Management</h3>
+          <p>
+            Customized INFOR and Tableau MRP signals for allocated electronics/mechanical components, managed supplier RFPs/RFQs, and resolved End-of-Life (EOL) component bottlenecks.
+          </p>
+          <div class="metrics">90% Spot Buy PPV reduction • 30% lead time cut • 15% project revenue lift</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: SKILLS & INDUSTRIES -->
+  <section>
+    <h2>Core Expertise & Industry Domains</h2>
+    <div class="pill-group" style="margin-bottom: 1.5rem;">
+      <span class="pill">Oracle Fusion Cloud SCM</span>
+      <span class="pill">Inventory & Cost Management</span>
+      <span class="pill">Procurement & Sourcing (P2P)</span>
+      <span class="pill">Order Management (O2C)</span>
+      <span class="pill">Product Data Hub (PDH)</span>
+      <span class="pill">Oracle AI Agent Studio</span>
+      <span class="pill">VBCS-Excel Solutions</span>
+      <span class="pill">Python & Streamlit</span>
+      <span class="pill">SQL & Tableau</span>
+      <span class="pill">SAP & INFOR ERP</span>
+      <span class="pill">Fit/Gap & CRP/SIT/UAT</span>
+    </div>
+    <p style="font-size: 0.95rem; color: var(--muted);">
+    <p style="font-size: 0.95rem; color: var(--muted);">
+      <strong>Industries Served:</strong> Hi-Tech • Retail • Consumer Products • Automotive • Healthcare • Telecom • Utilities • Natural Resources & Chemical
+    </p>
+  </section>
+
+  <!-- SECTION 4: CERTIFICATIONS & EDUCATION -->
+  <section class="two-col">
+    <div>
+      <h2>Certifications & Awards</h2>
+      <ul class="clean-list">
+        <li>Oracle Fusion AI Agent Studio Foundations Associate</li>
+        <li>Oracle Fusion Cloud Procurement Implementation Professional</li>
+        <li>Oracle Fusion Cloud Inventory Implementation Professional</li>
+        <li>Oracle Fusion Cloud Business Process Foundation Associate Rel 2</li>
+        <li>Oracle Cloud Infrastructure (OCI) Foundations Associate</li>
+        <li>MIT Supply Chain Analytics Certificate (SQL, Python, Tableau)</li>
+        <li>Best Consultant Award (Oracle India) & YEP Award (Capgemini)</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Education</h2>
+      <ul class="clean-list">
+        <li>
+          <strong>M.S. in Information Systems – Digital Innovation</strong><br />
+          Georgia State University, J. Mack Robinson College of Business (Atlanta, GA)
+        </li>
+        <li>
+          <strong>B.E. in Electronics & Telecommunication</strong><br />
+          Dr. Babasaheb Ambedkar Marathwada University (India)
+        </li>
+      </ul>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  &copy; 2026 [Aditya Motale]
+</footer>
+
+</body>
+</html>
