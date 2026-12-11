@@ -3,259 +3,689 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>[Aditya Motale] | Oracle Fusion SCM & Digital Transformation Portfolio</title>
+  <title>Aditya Motale | Oracle Fusion SCM & Digital Transformation Portfolio</title>
   <style>
     :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
       --primary: #0f172a;
-      --accent: #2563eb;
-      --accent-light: #eff6ff;
       --text: #334155;
       --muted: #64748b;
-      --bg: #f8fafc;
-      --card: #ffffff;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: #eff6ff;
       --border: #e2e8f0;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+      --nav-bg: rgba(255, 255, 255, 0.88);
     }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #1e293b;
+      --surface-alt: #0f172a;
+      --primary: #f8fafc;
+      --text: #cbd5e1;
+      --muted: #94a3b8;
+      --accent: #3b82f6;
+      --accent-hover: #60a5fa;
+      --accent-soft: rgba(59, 130, 246, 0.15);
+      --border: #334155;
+      --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+      --nav-bg: rgba(15, 23, 42, 0.88);
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.65;
+      transition: background 0.25s, color 0.25s;
     }
-    header {
-      background: var(--primary);
+
+    /* Sticky Navbar */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--nav-bg);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.85rem 1.5rem;
+    }
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--primary);
+      text-decoration: none;
+      letter-spacing: -0.3px;
+    }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; align-items: center; gap: 1.4rem; flex-wrap: wrap; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+    .theme-btn {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--primary);
+      padding: 0.4rem 0.75rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
       color: #ffffff;
-      padding: 4rem 1.5rem;
+      padding: 4.5rem 1.5rem 5.5rem;
       text-align: center;
     }
-    header h1 { font-size: 2.4rem; margin-bottom: 0.4rem; letter-spacing: -0.5px; }
-    header .subtitle { font-size: 1.15rem; color: #93c5fd; font-weight: 500; margin-bottom: 1.2rem; }
-    header .summary { max-width: 780px; margin: 0 auto 1.8rem; color: #cbd5e1; font-size: 1rem; }
-    .contact-bar { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
-    .contact-bar a {
-      background: rgba(255,255,255,0.1);
+    .hero-badge {
+      display: inline-block;
+      background: rgba(59, 130, 246, 0.2);
+      border: 1px solid rgba(96, 165, 250, 0.4);
+      color: #93c5fd;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      letter-spacing: 0.3px;
+    }
+    .hero h1 { font-size: 2.75rem; font-weight: 800; letter-spacing: -0.8px; margin-bottom: 0.5rem; }
+    .hero .subtitle { font-size: 1.2rem; color: #cbd5e1; font-weight: 400; margin-bottom: 1.3rem; }
+    .hero .summary {
+      max-width: 780px;
+      margin: 0 auto 2rem;
+      color: #94a3b8;
+      font-size: 1rem;
+    }
+    .hero-actions { display: flex; justify-content: center; gap: 0.9rem; flex-wrap: wrap; }
+    .btn-primary {
+      background: #2563eb;
       color: #ffffff;
       text-decoration: none;
-      padding: 0.5rem 1.1rem;
-      border-radius: 6px;
-      font-size: 0.9rem;
-      border: 1px solid rgba(255,255,255,0.2);
+      padding: 0.65rem 1.35rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: transform 0.15s, background 0.2s;
+    }
+    .btn-primary:hover { background: #1d4ed8; transform: translateY(-1px); }
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 0.65rem 1.25rem;
+      border-radius: 8px;
+      font-weight: 500;
+      font-size: 0.92rem;
+      border: 1px solid rgba(255, 255, 255, 0.2);
       transition: background 0.2s;
     }
-    .contact-bar a:hover { background: var(--accent); border-color: var(--accent); }
-    .container { max-width: 1050px; margin: 0 auto; padding: 3rem 1.5rem; }
-    section { margin-bottom: 3.5rem; }
-    h2 {
-      font-size: 1.55rem;
-      color: var(--primary);
-      border-bottom: 2px solid var(--border);
-      padding-bottom: 0.5rem;
-      margin-bottom: 1.5rem;
+    .btn-outline:hover { background: rgba(255, 255, 255, 0.16); }
+
+    /* KPI Strip */
+    .kpi-wrapper { max-width: 1120px; margin: -2.6rem auto 3rem; padding: 0 1.5rem; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
     }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 1.5rem; }
-    .card {
-      background: var(--card);
+    .kpi-card {
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.6rem;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+      border-radius: 12px;
+      padding: 1.25rem 1.4rem;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+    .kpi-num { font-size: 1.75rem; font-weight: 800; color: var(--accent); line-height: 1.2; }
+    .kpi-label { font-size: 0.85rem; color: var(--muted); font-weight: 500; margin-top: 0.25rem; }
+
+    /* Layout Container */
+    .container { max-width: 1120px; margin: 0 auto; padding: 1rem 1.5rem 4rem; }
+    section { margin-bottom: 4.2rem; }
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 1rem;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 0.75rem;
+      margin-bottom: 1.75rem;
+    }
+    .section-header h2 { font-size: 1.6rem; color: var(--primary); letter-spacing: -0.4px; }
+    .section-header p { font-size: 0.9rem; color: var(--muted); }
+
+    /* Filter Tabs */
+    .filter-bar { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .filter-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    /* Project Cards */
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 1.5rem; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.65rem;
+      box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      transition: transform 0.2s, border-color 0.2s;
     }
+    .card:hover { transform: translateY(-4px); border-color: var(--accent); }
+    .card.hidden { display: none; }
+    .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.85rem; }
     .tag {
-      display: inline-block;
-      background: var(--accent-light);
+      background: var(--accent-soft);
       color: var(--accent);
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 0.25rem 0.65rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.28rem 0.7rem;
       border-radius: 999px;
-      margin-bottom: 0.75rem;
-      width: fit-content;
     }
-    .card h3 { font-size: 1.2rem; color: var(--primary); margin-bottom: 0.6rem; }
-    .card p { font-size: 0.95rem; margin-bottom: 1rem; }
-    .metrics {
-      background: #f1f5f9;
-      padding: 0.75rem 1rem;
-      border-radius: 6px;
-      font-size: 0.88rem;
+    .card h3 { font-size: 1.2rem; color: var(--primary); margin-bottom: 0.6rem; line-height: 1.35; }
+    .card p { font-size: 0.93rem; margin-bottom: 1.1rem; color: var(--text); }
+    .tech-stack { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1rem; }
+    .tech-badge {
+      font-size: 0.75rem;
+      background: var(--surface-alt);
+      color: var(--muted);
+      padding: 0.2rem 0.55rem;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      font-weight: 500;
+    }
+    .metrics-box {
+      background: var(--surface-alt);
+      border-left: 3px solid var(--accent);
+      padding: 0.65rem 0.9rem;
+      border-radius: 0 6px 6px 0;
+      font-size: 0.86rem;
       font-weight: 600;
       color: var(--primary);
-      margin-bottom: 1.1rem;
+      margin-bottom: 1.2rem;
     }
-    .btn {
-      display: inline-block;
+    .card-actions { display: flex; gap: 0.65rem; flex-wrap: wrap; }
+    .btn-card {
+      flex: 1;
+      text-align: center;
       background: var(--accent);
       color: #ffffff;
       text-decoration: none;
-      padding: 0.55rem 1rem;
-      border-radius: 6px;
-      font-size: 0.9rem;
+      padding: 0.55rem 0.9rem;
+      border-radius: 7px;
+      font-size: 0.86rem;
       font-weight: 600;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-card:hover { background: var(--accent-hover); }
+    .btn-secondary {
+      flex: 1;
       text-align: center;
-    }
-    .btn:hover { background: #1d4ed8; }
-    .pill-group { display: flex; flex-wrap: wrap; gap: 0.6rem; }
-    .pill {
-      background: var(--card);
+      background: var(--surface-alt);
+      color: var(--primary);
       border: 1px solid var(--border);
-      padding: 0.45rem 0.9rem;
-      border-radius: 6px;
-      font-size: 0.88rem;
-      font-weight: 500;
+      padding: 0.55rem 0.9rem;
+      border-radius: 7px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
     }
-    .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* Interactive Experience Timeline */
+    .timeline { border-left: 2px solid var(--border); margin-left: 0.75rem; padding-left: 1.75rem; }
+    .timeline-item { position: relative; margin-bottom: 2rem; }
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -2.22rem;
+      top: 0.35rem;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 3px solid var(--bg);
+    }
+    .timeline-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.35rem;
+    }
+    .timeline-role { font-size: 1.12rem; font-weight: 700; color: var(--primary); }
+    .timeline-date {
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+    }
+    .timeline-company { font-size: 0.95rem; font-weight: 600; color: var(--muted); margin-bottom: 0.65rem; }
+    .timeline-bullets { padding-left: 1.1rem; font-size: 0.92rem; }
+    .timeline-bullets li { margin-bottom: 0.4rem; }
+
+    /* Expertise Pills */
+    .pill-group { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1.4rem; }
+    .pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--primary);
+      padding: 0.48rem 0.95rem;
+      border-radius: 8px;
+      font-size: 0.87rem;
+      font-weight: 500;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+    }
+
+    /* Two-column Credentials */
+    /* Two-column Credentials */
+    .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.75rem; }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.65rem;
+      box-shadow: var(--shadow);
+    }
+    .panel h3 {
+      font-size: 1.25rem;
+      color: var(--primary);
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
     ul.clean-list { list-style: none; }
     ul.clean-list li {
-      padding: 0.55rem 0;
+      padding: 0.6rem 0;
       border-bottom: 1px solid var(--border);
-      font-size: 0.94rem;
+      font-size: 0.92rem;
     }
+    ul.clean-list li:last-child { border-bottom: none; }
+
+    /* Modal Popup */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(4px);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      max-width: 650px;
+      width: 100%;
+      padding: 2rem;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+      position: relative;
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+    .modal-close {
+      position: absolute;
+      top: 1.1rem;
+      right: 1.2rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--primary);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+    .modal-box h3 { font-size: 1.35rem; color: var(--primary); margin-bottom: 0.4rem; padding-right: 2rem; }
+    .modal-section { margin-top: 1.1rem; }
+    .modal-section h4 {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+    }
+    .modal-section p, .modal-section li { font-size: 0.94rem; color: var(--text); }
+    .modal-section ul { padding-left: 1.2rem; }
+
     footer {
       text-align: center;
-      padding: 2rem;
+      padding: 2.2rem 1rem;
       color: var(--muted);
       font-size: 0.88rem;
       border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 640px) {
+      .hero h1 { font-size: 2.05rem; }
+      .nav-links a { display: none; }
     }
   </style>
 </head>
 <body>
 
-<header>
-  <h1>[Aditya Motale]</h1>
-  <div class="subtitle">Oracle Fusion SCM Sr. Consultant | Supply Chain Digital Transformation & AI Builder</div>
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="brand">Aditya<span>.Motale</span></a>
+    <div class="nav-links">
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#expertise">Expertise</a>
+      <a href="#credentials">Certifications & Education</a>
+      <button class="theme-btn" id="themeToggle" onclick="toggleTheme()">Dark Mode</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-badge">Oracle Fusion SCM Sr. Consultant • AI & Digital Transformation</div>
+  <h1>Aditya Motale</h1>
+  <div class="subtitle">Bridging Enterprise ERP Architecture with AI Agents & Supply Chain Simulation</div>
   <p class="summary">
-    10+ years of experience delivering end-to-end Oracle Fusion Cloud SCM, Procurement, and Inventory solutions across global enterprises—combining functional ERP expertise with Python, AI Agents, and simulation tools to eliminate supply chain bottlenecks.
+    10+ years of experience leading global Oracle Fusion Cloud SCM, Procurement, and Inventory transformations—combining deep functional ERP mastery with Python, Streamlit, and Oracle AI Agent Studio to solve high-stakes manufacturing and supply chain bottlenecks.
   </p>
-  <div class="contact-bar">
-    <a href="mailto:adityamotale3@gmail.com">Email Me</a>
-    <a href="https://www.linkedin.com/in/adityamotale/" target="_blank">LinkedIn</a>
-    <a href="https://github.com/adityamotale3" target="_blank">GitHub</a>
-    <a href="#personal-projects">View Live Apps</a>
+  <div class="hero-actions">
+    <a href="#projects" class="btn-primary">Explore Interactive Projects</a>
+    <a href="mailto:adityamotale3@gmail.com" class="btn-outline">Email Me</a>
+    <a href="https://www.linkedin.com/in/adityamotale/" target="_blank" class="btn-outline">LinkedIn</a>
+    <a href="https://github.com/adityamotale3" target="_blank" class="btn-outline">GitHub</a>
   </div>
 </header>
 
+<div class="kpi-wrapper">
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-num">10+ Years</div>
+      <div class="kpi-label">Oracle Fusion & SCM Experience</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-num">4M+ SKUs</div>
+      <div class="kpi-label">Retail Master Data Migrated</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-num">70% Faster</div>
+      <div class="kpi-label">Inventory Transaction Processing</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-num">90% Cut</div>
+      <div class="kpi-label">Unfavorable Spot Buy PPV</div>
+    </div>
+  </div>
+</div>
+
 <div class="container">
 
-  <!-- SECTION 1: PERSONAL & AI PROJECTS -->
-  <section id="personal-projects">
-    <h2>Featured Personal & AI Innovation Projects</h2>
+  <section id="projects">
+    <div class="section-header">
+      <div>
+        <h2>Featured Projects & Solutions</h2>
+        <p>Filter by domain or click "Case Study" to inspect technical architecture and business impact.</p>
+      </div>
+      <div class="filter-bar">
+        <button class="filter-btn active" onclick="filterProjects('all', this)">All (6)</button>
+        <button class="filter-btn" onclick="filterProjects('ai-python', this)">Personal & AI Apps</button>
+        <button class="filter-btn" onclick="filterProjects('enterprise-erp', this)">Oracle Fusion ERP</button>
+        <button class="filter-btn" onclick="filterProjects('analytics', this)">Sourcing & Analytics</button>
+      </div>
+    </div>
+
     <div class="grid">
-      <div class="card">
+      <div class="card" data-category="ai-python">
         <div>
-          <span class="tag">Personal Project • Python & Streamlit</span>
+          <div class="card-top"><span class="tag">Personal Project • Live App</span></div>
           <h3>EMS Engineering Change Order (ECO) Digital Twin Simulator</h3>
           <p>
-            Built an interactive PLM–ERP–MES decision cockpit for electronics manufacturing to simulate last-minute Bill of Materials (BOM) cutovers. Evaluates on-hand stock, inbound ASNs, open PO cancellation fees, shelf-life/RoHS gates, and MES work-order downtime to recommend Hard vs. Rolling Cutover strategies.
+            Interactive PLM–ERP–MES decision cockpit simulating last-minute BOM cutovers across on-hand stock, inbound ASNs, PO cancellation penalties, and shop-floor line downtime.
           </p>
-          <div class="metrics">Impact: Quantifies scrap vs. line-stoppage trade-offs in real time across multi-level BOMs</div>
+          <div class="tech-stack">
+            <span class="tech-badge">Python</span>
+            <span class="tech-badge">Streamlit</span>
+            <span class="tech-badge">Plotly 3D</span>
+            <span class="tech-badge">BOM Simulation</span>
+          </div>
+          <div class="metrics-box">Models Hard vs. Rolling Cutover financial & schedule trade-offs in real time</div>
         </div>
-        <a class="btn" href="https://ems-eco-digital-twin.streamlit.app/" target="_blank">Launch Live App &rarr;</a>
-      </div>    
+        <div class="card-actions">
+          <a href="https://streamlit.app" target="_blank" class="btn-card">Launch Live App &nearr;</a>
+          <button class="btn-secondary" onclick="openModal('eco')">Case Study</button>
+        </div>
+      </div>
 
-      <div class="card">
+      <div class="card" data-category="ai-python enterprise-erp">
         <div>
-          <span class="tag">Oracle America Inc. • AI Agent Studio</span>
+          <div class="card-top"><span class="tag">Oracle America Inc. • AI Agent</span></div>
           <h3>Automated Inactive Item & Replacement Discovery Agent</h3>
           <p>
-            Designed and built a custom AI agent using Oracle Fusion AI Agent Studio to monitor inactive catalog items in real time and automatically notify requesters with approved replacement or alternative SKUs.
+            Custom AI agent built with Oracle Fusion AI Agent Studio to detect inactive catalog items and proactively notify requesters with approved alternative SKUs.
           </p>
-          <div class="metrics">Impact: Eliminated manual status follow-ups & accelerated requisition cycle times</div>
+          <div class="tech-stack">
+            <span class="tech-badge">Oracle AI Agent Studio</span>
+            <span class="tech-badge">Fusion Procurement</span>
+            <span class="tech-badge">Item Master</span>
+          </div>
+          <div class="metrics-box">Eliminated manual requisition follow-ups & accelerated catalog ordering</div>
+        </div>
+        <div class="card-actions">
+          <button class="btn-secondary" onclick="openModal('aiagent')">View Architecture & Impact</button>
         </div>
       </div>
 
-      <div class="card">
+      <div class="card" data-category="enterprise-erp">
         <div>
-          <span class="tag">Oracle America Inc. • VBCS & Excel</span>
-          <h3>VBCS-Excel Bulk ERP Data Automation Suite</h3>
+          <div class="card-top"><span class="tag">Oracle America Inc. • Automation</span></div>
+          <h3>VBCS-Excel Bulk ERP Data Management Suite</h3>
           <p>
-            Architected Visual Builder Cloud Service (VBCS) integrated Excel workbooks enabling business users to validate and execute high-volume Oracle Fusion SCM master data and transaction updates without manual UI entry.
+            Architected Visual Builder Cloud Service (VBCS) Excel workbooks enabling business users to validate and push mass Oracle Fusion SCM data updates directly from Excel.
           </p>
-          <div class="metrics">Impact: 25% reduction in document turnaround time & 20% increase in user adoption</div>
+          <div class="tech-stack">
+            <span class="tech-badge">Oracle VBCS</span>
+            <span class="tech-badge">REST APIs</span>
+            <span class="tech-badge">Fusion SCM</span>
+          </div>
+          <div class="metrics-box">25% faster document turnaround • 20% higher end-user adoption</div>
+        </div>
+        <div class="card-actions">
+          <button class="btn-secondary" onclick="openModal('vbcs')">View Architecture & Impact</button>
+        </div>
+      </div>
+
+      <div class="card" data-category="enterprise-erp">
+        <div>
+          <div class="card-top"><span class="tag">Capgemini • Enterprise Scale</span></div>
+          <h3>4-Million SKU Retail Migration & Custom Inventory Engine</h3>
+          <p>
+            Led massive retail master data migration into Oracle Product Data Hub (PDH) and built a custom inventory transaction extension for high-throughput warehouse operations.
+          </p>
+          <div class="tech-stack">
+            <span class="tech-badge">Oracle PDH</span>
+            <span class="tech-badge">Inventory & Costing</span>
+            <span class="tech-badge">Data Migration</span>
+          </div>
+          <div class="metrics-box">70% faster inventory transaction processing • 4M SKUs migrated</div>
+        </div>
+        <div class="card-actions">
+          <button class="btn-secondary" onclick="openModal('capgemini')">View Architecture & Impact</button>
+        </div>
+      </div>
+
+      <div class="card" data-category="enterprise-erp analytics">
+        <div>
+          <div class="card-top"><span class="tag">Evolutionary Systems • QA Automation</span></div>
+          <h3>RPA-Driven End-to-End Oracle SCM Testing Framework</h3>
+          <p>
+            Partnered with RPA engineering teams to automate full-cycle P2P and O2C regression testing across SIT and UAT phases of Oracle Cloud implementations.
+          </p>
+          <div class="tech-stack">
+            <span class="tech-badge">RPA Automation</span>
+            <span class="tech-badge">SIT / UAT / CRP</span>
+            <span class="tech-badge">OTBI / BI Reports</span>
+          </div>
+          <div class="metrics-box">50% improvement in end-to-end ERP testing efficiency</div>
+        </div>
+        <div class="card-actions">
+          <button class="btn-secondary" onclick="openModal('rpa')">View Architecture & Impact</button>
+        </div>
+      </div>
+
+      <div class="card" data-category="analytics">
+        <div>
+          <div class="card-top"><span class="tag">Flex & KraftPowercon • Manufacturing</span></div>
+          <h3>MRP Signal Optimization, Spot Buy PPV & EOL Control</h3>
+          <p>
+            Redesigned INFOR and Tableau MRP signals for allocated electronic/mechanical parts and established an End-of-Life (EOL) component mitigation workflow.
+          </p>
+          <div class="tech-stack">
+            <span class="tech-badge">INFOR ERP</span>
+            <span class="tech-badge">Tableau Analytics</span>
+            <span class="tech-badge">Strategic Sourcing</span>
+          </div>
+          <div class="metrics-box">90% Spot Buy PPV cut • 30% lead time reduction • 15% revenue lift</div>
+        </div>
+        <div class="card-actions">
+          <button class="btn-secondary" onclick="openModal('mrp')">View Architecture & Impact</button>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- SECTION 2: ENTERPRISE WORK PROJECTS -->
-  <section id="enterprise-projects">
-    <h2>Enterprise ERP & Supply Chain Transformation Highlights</h2>
-    <div class="grid">
-      <div class="card">
-        <div>
-          <span class="tag">Oracle America Inc. • Sr. Consultant</span>
-          <h3>Global Oracle Fusion Cloud SCM Implementations</h3>
-          <p>
-            Led CRP, SIT, KUT, and UAT cycles, cross-functional data migrations, and third-party integration root-cause resolutions across Inventory, Costing, Procurement, and Order Management.
-          </p>
-          <div class="metrics">25% faster document turnaround • 20% higher end-user proficiency</div>
+  <!-- EXPERIENCE TIMELINE -->
+  <section id="experience">
+    <div class="section-header">
+      <div>
+        <h2>Professional Experience Timeline</h2>
+        <p>10 years of progressive leadership across enterprise consulting and global manufacturing.</p>
+      </div>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-header">
+          <span class="timeline-role">Oracle Fusion / Cloud Functional Sr. Consultant</span>
+          <span class="timeline-date">May 2023 – Present</span>
         </div>
+        <div class="timeline-company">Oracle America Inc. • USA</div>
+        <ul class="timeline-bullets">
+          <li>Lead CRP, SIT, KUT, and UAT workshops, cross-functional data migrations, and third-party integration root-cause resolutions across Oracle Fusion SCM.</li>
+          <li>Built a custom AI agent in Oracle AI Agent Studio to track inactive items and automatically notify requesters of approved alternatives.</li>
+          <li>Engineered VBCS-Excel bulk upload tools and document streamlining workflows, cutting turnaround time by 25% and lifting user adoption by 20%.</li>
+        </ul>
       </div>
 
-      <div class="card">
-        <div>
-          <span class="tag">Capgemini • Functional Consultant</span>
-          <h3>High-Volume Retail SKU Migration & Custom Inventory Solution</h3>
-          <p>
-            Configured Oracle Procurement, Inventory, Costing, PDH, and Order Management modules while building a custom inventory transaction processing extension for high-volume retail operations.
-          </p>
-          <div class="metrics">70% faster inventory transaction processing • 4 Million SKUs migrated</div>
+      <div class="timeline-item">
+        <div class="timeline-header">
+          <span class="timeline-role">Oracle Fusion / Cloud SCM Functional Consultant</span>
+          <span class="timeline-date">May 2021 – Dec 2022</span>
         </div>
+        <div class="timeline-company">Capgemini India Pvt. Ltd. • Pune, India</div>
+        <ul class="timeline-bullets">
+          <li>Configured Oracle Procurement, Inventory, Costing, PDH, and Order Management across full-lifecycle implementation and enhancement programs.</li>
+          <li>Designed a custom inventory transaction solution that improved transaction creation and processing speed by 70%.</li>
+          <li>Executed large-scale data migration of 4 million SKUs for enterprise retail clients with zero post-cutover disruption.</li>
+        </ul>
       </div>
 
-      <div class="card">
-        <div>
-          <span class="tag">Evolutionary Systems • Associate Consultant</span>
-          <h3>RPA-Driven End-to-End ERP Testing Automation</h3>
-          <p>
-            Partnered with RPA developers to automate end-to-end Oracle SCM regression and SIT/UAT testing cycles while leading custom reporting requirement gathering.
-          </p>
-          <div class="metrics">50% improvement in end-to-end testing efficiency</div>
+      <div class="timeline-item">
+        <div class="timeline-header">
+          <span class="timeline-role">Oracle SCM Associate Consultant</span>
+          <span class="timeline-date">Sep 2019 – May 2021</span>
         </div>
+        <div class="timeline-company">Evolutionary Systems Pvt. Ltd. • Pune, India</div>
+        <ul class="timeline-bullets">
+          <li>Conducted HLA, CRP, SIT, KUT, and UAT cycles and translated business reporting needs into technical specifications.</li>
+          <li>Collaborated with RPA teams to automate end-to-end testing cycles, improving testing efficiency by 50%.</li>
+        </ul>
       </div>
 
-      <div class="card">
-        <div>
-          <span class="tag">Flex & KraftPowercon • Sourcing & Procurement</span>
-          <h3>MRP Signal Optimization, Spot Buy PPV & EOL Management</h3>
-          <p>
-            Customized INFOR and Tableau MRP signals for allocated electronics/mechanical components, managed supplier RFPs/RFQs, and resolved End-of-Life (EOL) component bottlenecks.
-          </p>
-          <div class="metrics">90% Spot Buy PPV reduction • 30% lead time cut • 15% project revenue lift</div>
+      <div class="timeline-item">
+        <div class="timeline-header">
+          <span class="timeline-role">Sourcing Engineer & Procurement Analyst</span>
+          <span class="timeline-date">Nov 2016 – Sep 2019</span>
         </div>
+        <div class="timeline-company">KraftPowercon India Ltd. & Flex India Pvt. Ltd. • Pune, India</div>
+        <ul class="timeline-bullets">
+          <li>Resolved End-of-Life (EOL) electronic component bottlenecks through proactive supplier sourcing and modeling, increasing project revenue by 15%.</li>
+          <li>Reduced unfavorable Spot Buy purchase price variances (PPV) by 90% and partnered with INFOR/Tableau teams to cut component lead times by 30%.</li>
+        </ul>
       </div>
     </div>
   </section>
 
-  <!-- SECTION 3: SKILLS & INDUSTRIES -->
-  <section>
-    <h2>Core Expertise & Industry Domains</h2>
-    <div class="pill-group" style="margin-bottom: 1.5rem;">
+  <!-- EXPERTISE & INDUSTRIES -->
+  <section id="expertise">
+    <div class="section-header">
+      <div>
+        <h2>Core Expertise & Industry Verticals</h2>
+        <p>Functional ERP modules, technical automation tools, and global industry coverage.</p>
+      </div>
+    </div>
+    <div class="pill-group">
       <span class="pill">Oracle Fusion Cloud SCM</span>
-      <span class="pill">Inventory & Cost Management</span>
       <span class="pill">Procurement & Sourcing (P2P)</span>
+      <span class="pill">Inventory & Cost Management</span>
       <span class="pill">Order Management (O2C)</span>
-      <span class="pill">Product Data Hub (PDH)</span>
+      <span class="pill">Product Data Hub (PDH) & Item Master</span>
       <span class="pill">Oracle AI Agent Studio</span>
-      <span class="pill">VBCS-Excel Solutions</span>
+      <span class="pill">VBCS-Excel Automation</span>
       <span class="pill">Python & Streamlit</span>
       <span class="pill">SQL & Tableau</span>
       <span class="pill">SAP & INFOR ERP</span>
-      <span class="pill">Fit/Gap & CRP/SIT/UAT</span>
+      <span class="pill">Fit/Gap Analysis & Lean BPM</span>
     </div>
-    <p style="font-size: 0.95rem; color: var(--muted);">
-    <p style="font-size: 0.95rem; color: var(--muted);">
+    <p style="font-size: 0.94rem; color: var(--muted);">
       <strong>Industries Served:</strong> Hi-Tech • Retail • Consumer Products • Automotive • Healthcare • Telecom • Utilities • Natural Resources & Chemical
     </p>
   </section>
 
-  <!-- SECTION 4: CERTIFICATIONS & EDUCATION -->
-  <section class="two-col">
-    <div>
-      <h2>Certifications & Awards</h2>
+  <!-- CREDENTIALS & EDUCATION -->
+  <section id="credentials" class="two-col">
+    <div class="panel">
+      <h3>Certifications & Honors</h3>
       <ul class="clean-list">
         <li>Oracle Fusion AI Agent Studio Foundations Associate</li>
         <li>Oracle Fusion Cloud Procurement Implementation Professional</li>
@@ -263,19 +693,21 @@
         <li>Oracle Fusion Cloud Business Process Foundation Associate Rel 2</li>
         <li>Oracle Cloud Infrastructure (OCI) Foundations Associate</li>
         <li>MIT Supply Chain Analytics Certificate (SQL, Python, Tableau)</li>
-        <li>Best Consultant Award (Oracle India) & YEP Award (Capgemini)</li>
+        <li><strong>Best Consultant Award</strong> — Oracle India Ltd.</li>
+        <li><strong>Young Emerging Professional (YEP) Award</strong> — Capgemini</li>
       </ul>
     </div>
-    <div>
-      <h2>Education</h2>
+
+    <div class="panel">
+      <h3>Education</h3>
       <ul class="clean-list">
         <li>
           <strong>M.S. in Information Systems – Digital Innovation</strong><br />
-          Georgia State University, J. Mack Robinson College of Business (Atlanta, GA)
+          Georgia State University, J. Mack Robinson College of Business • Atlanta, GA
         </li>
         <li>
           <strong>B.E. in Electronics & Telecommunication</strong><br />
-          Dr. Babasaheb Ambedkar Marathwada University (India)
+          Dr. Babasaheb Ambedkar Marathwada University • India
         </li>
       </ul>
     </div>
@@ -284,8 +716,139 @@
 </div>
 
 <footer>
-  &copy; 2026 [Aditya Motale]
+  &copy; 2026 Aditya Motale • Oracle Fusion SCM & Digital Transformation Portfolio
 </footer>
+
+<!-- CASE STUDY MODAL -->
+<div class="modal-overlay" id="caseModal" onclick="closeModalOutside(event)">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">&times;</button>
+    <span class="tag" id="modalTag">Case Study</span>
+    <h3 id="modalTitle">Project Title</h3>
+    <div class="modal-section">
+      <h4>Business Challenge</h4>
+      <p id="modalChallenge"></p>
+    </div>
+    <div class="modal-section">
+      <h4>Solution & Technical Architecture</h4>
+      <p id="modalSolution"></p>
+    </div>
+    <div class="modal-section">
+      <h4>Measurable Impact</h4>
+      <ul id="modalImpact"></ul>
+    </div>
+  </div>
+</div>
+
+<script>
+  const caseStudies = {
+    eco: {
+      tag: "Personal Project • Python & Streamlit",
+      title: "EMS Engineering Change Order (ECO) Digital Twin Simulator",
+      challenge: "In Electronics Manufacturing Services (EMS), urgent Engineering Change Orders often arrive while legacy components are still in on-hand inventory, in-transit ASNs, or open Purchase Orders—forcing planners to guess between immediate line stoppages or expensive component scrap.",
+      solution: "Built a 5-tab interactive decision cockpit in Python and Streamlit bridging PLM BOM changes, ERP inventory/PO commitments, and MES work-order schedules. Includes multi-level BOM tracing, RoHS/shelf-life compliance gates, live CRUD item editing, and a 3D cost-vs-downtime risk cube.",
+      impact: [
+        "Compares 4 cutover strategies (Hard Cutover, Rolling Drain, Expedite, Hybrid) side by side.",
+        "Calculates combined scrap, PO cancellation, expedite freight, and line-downtime costs automatically.",
+        "Deployed live on Streamlit Community Cloud for instant browser access."
+      ]
+    },
+    aiagent: {
+      tag: "Oracle America Inc. • AI Agent Studio",
+      title: "Automated Inactive Item & Replacement Discovery Agent",
+      challenge: "Requesters frequently submitted purchase requisitions referencing inactive or obsolete items, leading to manual back-and-forth emails with procurement teams and delayed order fulfillment.",
+      solution: "Designed and deployed a conversational AI agent using Oracle Fusion AI Agent Studio integrated with Item Master and Procurement catalogs to detect inactive status and surface approved replacement SKUs automatically.",
+      impact: [
+        "Eliminated repetitive manual status follow-ups for procurement specialists.",
+        "Guided requesters directly to valid substitute items at the point of requisition."
+      ]
+    },
+    vbcs: {
+      tag: "Oracle America Inc. • VBCS & REST Integration",
+      title: "VBCS-Excel Bulk ERP Data Automation Suite",
+      challenge: "High-volume master data and transaction updates required tedious manual screen navigation in Oracle Fusion Cloud, slowing down project cutovers and daily operations.",
+      solution: "Built Visual Builder Cloud Service (VBCS) Excel templates with built-in data validation rules connected directly to Oracle Fusion REST endpoints for one-click mass uploads.",
+      impact: [
+        "Reduced document and data turnaround time by 25%.",
+        "Increased end-user proficiency and system adoption rates by 20%."
+      ]
+    },
+    capgemini: {
+      tag: "Capgemini • Enterprise Retail Transformation",
+      title: "4-Million SKU Migration & Custom Inventory Engine",
+      challenge: "A large retail enterprise needed to migrate 4 million complex SKUs into Oracle Cloud while overcoming high-volume inventory transaction bottlenecks.",
+      solution: "Configured Oracle Product Data Hub (PDH), Inventory, Costing, and Order Management modules, paired with a custom inventory transaction processing extension and automated FBDI migration pipelines.",
+      impact: [
+        "Accelerated inventory transaction creation and processing speed by 70%.",
+        "Successfully migrated 4,000,000+ SKUs on schedule with full data integrity."
+      ]
+    },
+    rpa: {
+      tag: "Evolutionary Systems • Test Automation",
+      title: "RPA-Driven End-to-End Oracle SCM Testing Framework",
+      challenge: "Manual regression testing across quarterly Oracle Cloud updates and multi-module SIT/UAT cycles consumed extensive consultant hours.",
+      solution: "Partnered with RPA developers to script end-to-end Procure-to-Pay and Order-to-Cash test scenarios covering requisitioning, receiving, invoicing, and custom OTBI report validation.",
+      impact: [
+        "Improved end-to-end testing efficiency by 50%.",
+        "Shortened SIT/UAT sign-off cycles while catching integration defects earlier."
+      ]
+    },
+    mrp: {
+      tag: "Flex & KraftPowercon • Manufacturing Supply Chain",
+      title: "MRP Signal Optimization, Spot Buy PPV & EOL Control",
+      challenge: "Allocated electronic components and sudden supplier End-of-Life (EOL) notices caused material shortages, long lead times, and costly spot-market purchases.",
+      solution: "Partnered with INFOR and Tableau teams to customize MRP exception signals for constrained components and instituted an early-warning EOL sourcing and simulation workflow.",
+      impact: [
+        "Reduced unfavorable Spot Buy purchase price variances (PPV) by 90%.",
+        "Cut component procurement lead times by 30% and lifted project revenue by 15%."
+      ]
+    }
+  };
+
+  function filterProjects(category, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.card').forEach(card => {
+      const cats = card.getAttribute('data-category');
+      if (category === 'all' || cats.includes(category)) {
+        card.classList.remove('hidden');
+      } else {
+        card.classList.add('hidden');
+      }
+    });
+  }
+
+  function openModal(key) {
+    const data = caseStudies[key];
+    document.getElementById('modalTag').textContent = data.tag;
+    document.getElementById('modalTitle').textContent = data.title;
+    document.getElementById('modalChallenge').textContent = data.challenge;
+    document.getElementById('modalSolution').textContent = data.solution;
+    const ul = document.getElementById('modalImpact');
+    ul.innerHTML = data.impact.map(item => `<li>${item}</li>`).join('');
+    document.getElementById('caseModal').classList.add('open');
+  }
+
+  function closeModal() {
+    document.getElementById('caseModal').classList.remove('open');
+  }
+
+  function closeModalOutside(e) {
+    if (e.target.id === 'caseModal') closeModal();
+  }
+
+  function toggleTheme() {
+    const body = document.body;
+    const btn = document.getElementById('themeToggle');
+    if (body.getAttribute('data-theme') === 'dark') {
+      body.removeAttribute('data-theme');
+      btn.textContent = 'Dark Mode';
+    } else {
+      body.setAttribute('data-theme', 'dark');
+      btn.textContent = 'Light Mode';
+    }
+  }
+</script>
 
 </body>
 </html>
